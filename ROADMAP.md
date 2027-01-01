@@ -42,6 +42,7 @@ This roadmap outlines the architectural evolution of **Aletheia Aegis** from a s
   - Block parameter injection and parameter pollution before downstream MCP tools receive requests.
 - [ ] **Multi-Turn Context State Tracking**:
   - Track session state across multiple agent steps: flag when an agent attempts to pass an unredacted variable from step $N-1$ into a network tool call in step $N$.
+  - Design: [RFC 0001, S8 session auditor](docs/rfcs/0001-s8-session-auditor.md): bounded in-memory state, decay and reset, zero retention, API surface and scenarios.
 
 ---
 

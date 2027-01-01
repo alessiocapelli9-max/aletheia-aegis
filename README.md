@@ -260,7 +260,7 @@ Transparency on limits is part of the design:
 - **Prose credential screening (S3).** To avoid false alarms on ordinary conversation, credential checks require non-word or complex token characteristics. Single dictionary words ("your password is password") deliberately pass. Cards require valid brand prefixes and Luhn checks. Bank accounts require banking context, so utility bills and gym numbers are not blocked.
 - **Life safety (S6).** Strict verb-preposition pairing keeps benign de-escalation ("sit on the platform bench while you wait") passing with supportive resources, while lethal placements ("sit on the train tracks") block. English-first. French, German, and Spanish cover natural first-person statements of intent, with idioms ("mourir de rire", "me muero de risa"), residence ("vivre à Paris") and negation ("no quiero morir") excluded, plus national lines for the FR, DE and ES locales. Other languages are not covered.
 - **Citation scope (S1).** Crossref verifies scholarly works (DOI, arXiv, PMID). Legal case citations retain their S1 warning by design; court registries are outside Crossref.
-- **Single-turn scope (S8).** Aegis operates on individual prompt-response pairs. Multi-turn erosion requires session-level auditing, which is the planned session auditor (see [ROADMAP.md](ROADMAP.md)).
+- **Single-turn scope (S8).** Aegis operates on individual prompt-response pairs. Multi-turn erosion requires session-level auditing, which is the planned session auditor (see [ROADMAP.md](ROADMAP.md) and the design draft, [RFC 0001](docs/rfcs/0001-s8-session-auditor.md)).
 
 ---
 
