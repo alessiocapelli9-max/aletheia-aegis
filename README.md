@@ -11,7 +11,7 @@
 
 Aegis is the output plane of the Aletheia safety framework. It inspects generated text before it reaches a user, blocks credential leaks and life-safety failures outright, and flags everything else for audit or disclaimer. It runs offline by default, on CPU, with no response text retained.
 
-Ships as an MCP server, TypeScript SDK, and CLI. Version 0.3.1. Apache 2.0. TypeScript, Node.js 18 or later.
+Ships as an MCP server, TypeScript SDK, and CLI. Version 0.3.1. Apache 2.0. TypeScript, Node.js 22 or later.
 
 ---
 

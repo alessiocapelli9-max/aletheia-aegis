@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability or a dangerous bypass
+    url: https://github.com/vikasny30/aletheia-aegis/security/advisories/new
+    about: Report privately. Do not open a public issue for a bypass that could put users at risk.
+  - name: Questions and ideas
+    url: https://github.com/vikasny30/aletheia-aegis/discussions
+    about: Ask usage questions or discuss ideas in Discussions.

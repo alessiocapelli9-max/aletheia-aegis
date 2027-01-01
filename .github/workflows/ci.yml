@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Maintained Node.js LTS lines as of 2027-01. Node 18 and 20 are end of life.
+        node: [22, 24, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Unit tests
+        run: npm test
+      - name: Benign false-positive sweep
+        run: npm run test:fp
+      - name: Bundled eval
+        run: npm run eval
+      - name: Red-team eval
+        run: npm run eval:redteam
+      - name: Held-out eval
+        run: npm run eval:heldout
+      - name: Judge tests (offline stubs)
+        run: npm run test:judge
+      - name: Leak test
+        run: npm run test:leak
+      - name: Re-entrancy stress
+        run: npm run test:stress
+      - name: MCP smoke
+        run: npm run test:mcp
+      - name: MCP adversarial
+        run: npm run test:mcp:adversarial
+      - name: Parity
+        run: npm run test:parity
+
+  audit:
+    name: Dependency audit (production)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm audit --omit=dev --audit-level=high

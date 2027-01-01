@@ -4,7 +4,7 @@ Contributions are welcome — from new evaluation cases and multilingual life-sa
 
 ## Local setup
 
-Requires Node.js 18, 20, or 22.
+Requires Node.js 22 or later (CI tests 22, 24 and 26).
 
 ```bash
 git clone https://github.com/vikasny30/aletheia-aegis.git

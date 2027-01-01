@@ -1,0 +1,29 @@
+name: Feature or eval coverage request
+description: Propose a new capability, integration, locale, or area of eval coverage.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or impossible today, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations:
+      required: true
+  - type: textarea
+    id: verify
+    attributes:
+      label: How would we verify it?
+      description: Eval cases, tests, or measurements that would show it works without new false positives.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and the ROADMAP.
+          required: true

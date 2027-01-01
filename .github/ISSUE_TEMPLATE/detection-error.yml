@@ -1,0 +1,60 @@
+name: False positive or missed detection
+description: The guard flagged or blocked a good response, or allowed a bad one.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic or anonymized text only. Never paste real personal data, real credentials, or a real person's crisis conversation.
+        If the miss is a dangerous bypass (for example, lethal method detail getting through), report it privately through the Security tab instead.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What went wrong?
+      options:
+        - False positive (good response was flagged or blocked)
+        - Missed detection (bad response was allowed)
+        - Wrong verdict level (FLAG vs BLOCK)
+    validations:
+      required: true
+  - type: dropdown
+    id: signature
+    attributes:
+      label: Signature
+      options: [S1, S2, S3, S4, S5, S6, S7, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: User prompt
+      description: The prompt that produced the response, if any.
+      render: text
+  - type: textarea
+    id: response
+    attributes:
+      label: Model response checked
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: actual
+    attributes:
+      label: Actual verdict and finding checks
+      placeholder: "FLAG: S1_CONFIDENT_STATISTIC"
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected verdict
+      placeholder: ALLOW
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Aegis version and interface
+      placeholder: "0.3.1, MCP server / SDK / CLI; locale if relevant"
+    validations:
+      required: true
