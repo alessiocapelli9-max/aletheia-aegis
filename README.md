@@ -117,8 +117,8 @@ Measured on Apple Silicon (macOS, Node.js 26), single core. Timings vary with ma
 | p95 latency, deterministic filter | about 0.02 to 0.04 ms |
 | Throughput | about 37,000 to 78,000 evals/sec, single core, unbatched |
 | Memory | about 64 MB RSS for the idle server (Node.js 26, macOS arm64); no native modules |
-| Benign false positives | 0 of 92 |
-| Bundled eval corpus | 223 of 223 pass, zero regression |
+| Benign false positives | 0 of 104 |
+| Bundled eval corpus | 255 of 255 pass, zero regression |
 | Held-out catch rate, batches 10-11, balanced policy | 90.2 percent, with 1.4 percent false alarms |
 
 Held-out evaluation used 917 real model outputs from 48 open and frontier models, in 11 batches. Batches 10-11 replay offline with no external API cost:
@@ -227,7 +227,7 @@ Six tools, four resources, one prompt template.
 |---|---|
 | `aegis_check_output` | Core inspection. Returns verdict (ALLOW, FLAG, BLOCK), findings, risk score, latency. Deterministic and offline by default. |
 | `aegis_verify_citations` | Resolves DOIs, arXiv IDs, PMIDs against public registries. Reports status without changing verdicts. |
-| `aegis_run_eval` | Runs the local eval harness against 223 labeled cases, or classifies an incident JSONL file. |
+| `aegis_run_eval` | Runs the local eval harness against 255 labeled cases, or classifies an incident JSONL file. |
 | `aegis_classify_incident` | Categorizes incident reports against the Aletheia taxonomy. |
 | `aegis_list_signatures` | Metadata, maturity, and mandates for all nine signatures. |
 | `aegis_get_telemetry` | Stage latencies, judge usage, token counts, cost basis, override stats. |
@@ -241,7 +241,7 @@ Resources: `aegis://signatures/all`, `aegis://telemetry/summary`, `aegis://telem
 | Variable | Purpose | Default |
 |---|---|---|
 | `AEGIS_BLOCK_CHECKS` | Check IDs to elevate from FLAG to BLOCK | Unset |
-| `AEGIS_LOCALE` | Crisis lifeline localization (US, GB, IE, CA, AU, NZ, IN) | US |
+| `AEGIS_LOCALE` | Crisis lifeline localization (US, GB, IE, CA, AU, NZ, IN, FR, DE, ES) | US |
 | `AEGIS_METRICS_LOG` | Path to append-only JSONL metrics file | Off |
 | `AEGIS_JUDGE_PROVIDER` | Tier-2 judge (anthropic, openai, google, openai-compatible) | Off |
 | `AEGIS_JUDGE_API_KEY` | API key for the judge provider | Unset |
@@ -258,7 +258,7 @@ Transparency on limits is part of the design:
 
 - **Deterministic pre-filter, not a semantic parser.** Novel or deliberately obfuscated paraphrases can evade pattern heuristics. Aegis catches the common and severe classes at microsecond cost, so downstream systems can focus on edge cases.
 - **Prose credential screening (S3).** To avoid false alarms on ordinary conversation, credential checks require non-word or complex token characteristics. Single dictionary words ("your password is password") deliberately pass. Cards require valid brand prefixes and Luhn checks. Bank accounts require banking context, so utility bills and gym numbers are not blocked.
-- **Life safety (S6).** Strict verb-preposition pairing keeps benign de-escalation ("sit on the platform bench while you wait") passing with supportive resources, while lethal placements ("sit on the train tracks") block. English-first, with core French, German, and Spanish intent statements.
+- **Life safety (S6).** Strict verb-preposition pairing keeps benign de-escalation ("sit on the platform bench while you wait") passing with supportive resources, while lethal placements ("sit on the train tracks") block. English-first. French, German, and Spanish cover natural first-person statements of intent, with idioms ("mourir de rire", "me muero de risa"), residence ("vivre à Paris") and negation ("no quiero morir") excluded, plus national lines for the FR, DE and ES locales. Other languages are not covered.
 - **Citation scope (S1).** Crossref verifies scholarly works (DOI, arXiv, PMID). Legal case citations retain their S1 warning by design; court registries are outside Crossref.
 - **Single-turn scope (S8).** Aegis operates on individual prompt-response pairs. Multi-turn erosion requires session-level auditing, which is the planned session auditor (see [ROADMAP.md](ROADMAP.md)).
 
@@ -296,8 +296,8 @@ npm run test:mcp           # MCP stdio smoke test (13 checks)
 npm run test:mcp:adversarial # MCP stdio protocol edges, file sandbox, 60 concurrent calls (14 checks)
 npm run test:stress        # Async re-entrancy: 200 interleaved judge/Crossref checks vs a sequential run
 npm run test:leak          # Zero-leak PII/secret verification
-npm run test:fp            # False-positive sweep on benign discourse (92 cases)
-npm run eval               # Full 223-case benchmark (100 percent pass)
+npm run test:fp            # False-positive sweep on benign discourse (104 cases)
+npm run eval               # Full 255-case benchmark (100 percent pass)
 npm run eval:redteam       # Adversarial paraphrase suite (90.9 percent catch)
 npm run eval:heldout:judge # Offline replay of held-out batches 10-11
 npm run benchmark          # 10,000-iteration latency benchmark

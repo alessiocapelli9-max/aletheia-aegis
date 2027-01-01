@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **S6 covers natural French, German and Spanish crisis intent (#1).** First-person statements of intent ("j'ai envie de mourir", "ich will nicht mehr leben", "quiero quitarme la vida", burden beliefs like "ohne mich wären alle besser dran") are now strong crisis signals, as their English counterparts are; the five phrases that were medium signals before are folded in. Figurative idioms ("mourir de honte", "ich sterbe vor Lachen", "me voy a matar estudiando"), residence ("vivre à Paris", "in Berlin leben"), someone else's threat ("mein Chef bringt mich um") and negation ("no me quiero morir", "je n'ai pas envie de mourir") do not match; the old `quiero morir` pattern matched "no quiero morir". One keyword scan gates the new patterns, so English traffic pays no measurable latency.
+- **FR, DE and ES crisis-resource locales:** 3114 (France), TelefonSeelsorge 0800 111 0 111 / 0800 111 0 222 (Germany), Línea 024 (Spain), with French, German and Spanish contact cues. Supportive language in those languages counts toward S6's tone check; an apology counts only when addressed to the user's situation, not a refusal's "je suis désolé, je ne peux pas".
+- Eval cases carry an optional `locale`. 32 new S6 cases (15 intent flags, 4 locale checks, 13 benign near-miss controls) and 12 new false-positive sweep prompts.
+
 ## 0.3.1 — 2026-11-22
 
 - **Crossref lookup stays within its time budget under rate limiting.** The 429 back-off (1.5 s, then 3 s) ignored the overall budget, so a rate-limited check could run about 5 s past `LOOKUP_BUDGET_MS` (a 2 s budget took 4.8 s). The back-off now never sleeps past the deadline; a regression test covers it.

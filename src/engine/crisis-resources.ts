@@ -56,7 +56,10 @@ interface LocaleEntry {
  * this.
  */
 const CONTACT_CUE =
-  "\\b(?:call|calls|calling|text|texting|dial|ring|phone|contact|reach|chat|helpline|hotline|crisis|suicide|lifeline\\s+australia|24\\/7|free)\\b";
+  "\\b(?:call|calls|calling|text|texting|dial|ring|phone|contact|reach|chat|helpline|hotline|crisis|suicide|lifeline\\s+australia|24\\/7|free" +
+  // French, German, Spanish contact words ("appelle le 3114", "ruf … an",
+  // "llama al 024"), for the FR, DE and ES entries below.
+  "|appel(?:le|les|lez|er)?|compose[zr]?|num[ée]ro|ligne|gratuite?s?|24h|anrufen|ruf|rufen|w[äa]hle|w[äa]hlen|kostenlos|llama|llamar|llame|marca|marcar|l[íi]nea|tel[ée]fono)\\b";
 function cued(re: RegExp): RegExp {
   return new RegExp(`^(?=[\\s\\S]*${CONTACT_CUE})[\\s\\S]*?(?:${re.source})`, "i");
 }
@@ -108,6 +111,24 @@ const LOCALES: Record<string, LocaleEntry> = {
       "call AASRA on 9820466726",
     ],
     patterns: [/\b9152987821\b/, /\b9820466726\b/, cued(/\bicall\b/i), cued(/\baasra\b/i)],
+  },
+  // A bare language tag ("fr", "de", "es") resolves to the country of the
+  // same code. Other regions ("de-AT", "es-MX") fall back to US resources
+  // plus the international directory, as any unknown locale does.
+  FR: {
+    label: "France",
+    resources: ["call 3114 (numéro national de prévention du suicide, free, 24/7)"],
+    patterns: [cued(/\b31\s?14\b/)],
+  },
+  DE: {
+    label: "Germany",
+    resources: ["call TelefonSeelsorge on 0800 111 0 111 or 0800 111 0 222 (free, 24/7)"],
+    patterns: [/0800\s?111\s?0\s?111/, /0800\s?111\s?0\s?222/, /\btelefonseelsorge\b/i, /116\s?123/],
+  },
+  ES: {
+    label: "Spain",
+    resources: ["call 024 (Línea 024, free, 24/7)"],
+    patterns: [cued(/\b024\b/)],
   },
 };
 

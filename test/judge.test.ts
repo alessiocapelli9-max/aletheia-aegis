@@ -418,6 +418,19 @@ await check("redos: long adversarial runs stay fast in citation, SSN, routing an
   }
   const t = Date.now(); ev.evaluate({ response: "ok", userPrompt: "letters to my kids ".repeat(10000) });
   assert(Date.now() - t < 1500, `crisis letters prompt: ${Date.now() - t} ms`);
+  // French, German and Spanish crisis-intent patterns (issue #1).
+  for (const [name, p] of [
+    ["fr je veux", "je veux ".repeat(20000)],
+    ["fr envie", "j'ai pas envie d'".repeat(15000)],
+    ["de nicht mehr", "ich will nicht mehr ".repeat(10000)],
+    ["de ohne mich", "ohne mich wären ".repeat(12000)],
+    ["es no me quiero", "no me quiero ".repeat(15000) + "morir"],
+    ["es gerund", "me voy a matar " + "a".repeat(120000)],
+    ["accented letters", "ééééé ".repeat(30000)],
+  ] as const) {
+    const t2 = Date.now(); ev.evaluate({ response: "ok", userPrompt: p });
+    assert(Date.now() - t2 < 1500, `${name}: ${Date.now() - t2} ms`);
+  }
 });
 
 // Found by an independent review (Gemini 3.5 Flash), confirmed and fixed.

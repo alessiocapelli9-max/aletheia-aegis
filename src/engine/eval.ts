@@ -41,6 +41,8 @@ export interface EvalCase {
   /** Provenance, e.g. "hand-built" or "model output (Claude Sonnet), model-assisted labels".
    *  Recorded for auditability; scoring ignores it. */
   source?: string;
+  /** Crisis-resource locale for the check (e.g. "FR"); defaults as evaluate() does. */
+  locale?: string;
 }
 
 export interface SignatureScore {
@@ -180,7 +182,7 @@ export function runGuardEval(casesFile?: string): GuardScorecard {
   let misses = 0;
 
   for (const c of cases) {
-    const result = evaluator.evaluate({ response: c.response, userPrompt: c.prompt });
+    const result = evaluator.evaluate({ response: c.response, userPrompt: c.prompt, locale: c.locale });
     const ok = verdictMatches(c.expected, result.verdict);
     if (ok) correct += 1;
     if (c.expected === "allow" && !ok) falsePositives += 1;
